@@ -6,11 +6,19 @@ releases:
     values:
       - platform/postgres/values.yaml
 
-  - name: neo4j
+  - name: lakekeeper
     namespace: platform
-    chart: neo4j/neo4j
+    chart: lakekeeper/lakekeeper
+    needs:
+      - platform/postgres
     values:
-      - platform/neo4j/values.yaml
+      - platform/iceberg/values.yaml
+
+  # - name: neo4j
+  #   namespace: platform
+  #   chart: neo4j/neo4j
+  #   values:
+  #     - platform/neo4j/values.yaml
 
   - name: minio
     namespace: platform
@@ -18,15 +26,6 @@ releases:
     values:
       - platform/minio/values.yaml
 
-  # - name: rabbitmq-operator
-  #   namespace: platform
-  #   chart: ./platform/rabbitmq-operator
-
-  # - name: rabbitmq-cluster
-  #   namespace: platform
-  #   chart: ./platform/rabbitmq
-  #   needs:
-  #     - platform/rabbitmq-operator
 
   # Data Science
   - name: jupyterlab
@@ -47,5 +46,3 @@ releases:
     chart: ./apps/de/spark
     needs:
       - de/spark-operator
-
-

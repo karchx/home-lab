@@ -1,0 +1,11 @@
+postgresql:
+  enabled: false
+
+externalDatabase:
+  type: postgres
+  host_read: postgres-postgresql.platform.svc.cluster.local
+  host_write: postgres-postgresql.platform.svc.cluster.local
+  port: 5432
+  database: iceberg_db
+  user: platform
+  password: changeme123
