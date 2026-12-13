@@ -1,0 +1,50 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: minio
+  namespace: minio
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: minio
+      reconcileStrategy: ChartVersion
+      sourceRef:
+        kind: HelmRepository
+        name: minio
+      version: "8.0"
+  values:
+    mode: standalone
+    
+    auth:
+      rootUser: admin
+      # TODO: added secret
+      rootPassword: "changeme123"
+    
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+      limits:
+        memory: 4Gi
+    
+    persistence:
+      enabled: true
+      existingClaim: "minio-pvc-external"
+    
+    defaultBuckets: "warehouse"
+    
+    ingress:
+      enabled: false
+    
+    service:
+      type: ClusterIP
+      ports:
+        api: 9000 # S3 API
+        console: 9001    # Web UI
+    
+    metrics:
+      serviceMonitor:
+        enabled: false
+    

@@ -1,0 +1,42 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: minio-api-route
+  namespace: minio
+spec:
+  parentRefs:
+    - name: homelab-gw
+      namespace: traefik
+  hostnames:
+    - "s3.homelab.local"
+  rules:
+    - matches:
+        - headers:
+            - name: Host
+              value: s3.homelab.local
+      backendRefs:
+        - name: minio
+          port: 9000
+
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: minio-ui-route
+  namespace: minio
+spec:
+  parentRefs:
+    - name: homelab-gw
+      namespace: traefik
+  hostnames:
+    - "minio.homelab.local"
+  rules:
+    - matches:
+        - headers:
+            - name: Host
+              value: minio.homelab.local
+      backendRefs:
+        - name: minio
+          port: 9001
+
+
