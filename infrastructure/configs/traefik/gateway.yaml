@@ -4,7 +4,7 @@ metadata:
   name: homelab-gw
   namespace: traefik 
 spec:
-  gatewayClassName: homelab-gw-class
+  gatewayClassName: traefik # Use traefik if exists for install
   listeners:
     - name: http
       protocol: HTTP
