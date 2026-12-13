@@ -14,12 +14,12 @@ spec:
         kind: HelmRepository
         name: traefik
         namespace: traefik
-      version: 34.x
+      version: 43.x
   values:
     providers:
       kubernetesGateway:
         enabled: true
       kubernetesIngress:
         enabled: true
-      gateway:
-        enabled: false
+    gateway:
+      enabled: false
