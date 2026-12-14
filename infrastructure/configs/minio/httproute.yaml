@@ -11,9 +11,9 @@ spec:
     - "s3.homelab.local"
   rules:
     - matches:
-        - headers:
-            - name: Host
-              value: s3.homelab.local
+        - path:
+            type: PathPrefix
+            value: /
       backendRefs:
         - name: minio
           port: 9000
@@ -32,9 +32,9 @@ spec:
     - "minio.homelab.local"
   rules:
     - matches:
-        - headers:
-            - name: Host
-              value: minio.homelab.local
+        - path:
+            type: PathPrefix
+            value: /
       backendRefs:
         - name: minio-console
           port: 9001
