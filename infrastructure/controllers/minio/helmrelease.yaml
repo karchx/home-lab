@@ -16,6 +16,16 @@ spec:
       version: ">=5.0.0 <6.0.0"
   values:
     mode: standalone
+
+    image:
+      repository: quay.io/minio/aistor/minio
+      tag: latest
+      pullPolicy: IfNotPresent
+
+    mcImage:
+      repository: quay.io/minio/aistor/mc
+      tag: latest
+      pullPolicy: IfNotPresent
     
     auth:
       rootUser: admin

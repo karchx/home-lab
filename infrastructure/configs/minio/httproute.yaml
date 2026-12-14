@@ -36,7 +36,7 @@ spec:
             - name: Host
               value: minio.homelab.local
       backendRefs:
-        - name: minio
+        - name: minio-console
           port: 9001
 
 
