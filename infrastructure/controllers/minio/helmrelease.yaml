@@ -16,17 +16,18 @@ spec:
       version: ">=5.0.0 <6.0.0"
   values:
     mode: standalone
+    replicas: 1
 
     image:
-      repository: quay.io/minio/minio
-      tag: RELEASE.2025-04-22T22-12-26Z
+      repository: pgsty/minio
+      tag: RELEASE.2026-08-04T00-00-00Z
       pullPolicy: IfNotPresent
 
     mcImage:
-      repository: quay.io/minio/mc
-      tag: RELEASE.2025-04-22T22-12-26Z
-      pullPolicy: IfNotPresent
-    
+      repository: pgsty/mc
+      tag: RELEASE.2026-08-04T00-00-00Z
+      pullPolicy: IfNotPresen
+
     auth:
       rootUser: admin
       # TODO: added secret
