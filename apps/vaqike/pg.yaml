@@ -8,3 +8,16 @@ spec:
 
   storage:
     size: 1Gi
+
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: vaqike-db
+  namespace: vaqike
+spec:
+  name: vaqike
+  owner: app
+  cluster:
+    name: vaqike-pg
+
