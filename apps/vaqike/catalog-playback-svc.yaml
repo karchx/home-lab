@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: catalog-playback
+  name: catalog-playback-service
+  namespace: vaqike
+spec:
+  ports:
+  - port: 50051
+    protocol: TCP
+    targetPort: 50051
+  selector:
+    app: catalog-playback
+  sessionAffinity: None
+  type: ClusterIP
+

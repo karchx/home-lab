@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: catalog-playback
+  name: catalog-playback
+  namespace: vaqike
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-playback
+  template:
+    metadata:
+      labels:
+        app: catalog-playback
+    spec:
+      containers:
+        - image: 192.168.0.9:32000/catalog-playback:v0.1.0
+          name: catalog-playback
+          ports:
+            - containerPort: 50051
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: catalog-config
+            - secretRef:
+                name: catalog-secrets
+          readinessProbe:
+            grpc:
+              port: 50051
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            grpc:
+              port: 50051
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

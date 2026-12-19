@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  APP_ENV: prod
+  MINIO_BUCKET: media
+  MINIO_ENDPOINT: minio.minio.svc.cluster.local:9000
+kind: ConfigMap
+metadata:
+  name: catalog-config
+  namespace: vaqike
