@@ -30,8 +30,13 @@ spec:
             readTimeout: 600s
             writeTimeout: 600s
             idleTimeout: 180s
-    serversTransport:
-      forwardingTimeouts:
-        dialTimeout: 30s
-        responseHeaderTimeout: 600s
-        idleConnTimeout: 90s
+      websecure:
+        transport:
+          respondingTimeouts:
+            readTimeout: 600s
+            writeTimeout: 600s
+            idleTimeout: 180s
+    additionalArguments:
+      - "--serverstransport.forwardingtimeouts.dialtimeout=30s"
+      - "--serverstransport.forwardingtimeouts.responseheadertimeout=600s"
+      - "--serverstransport.forwardingtimeouts.idleconntimeout=90s"
