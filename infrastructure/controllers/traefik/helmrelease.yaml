@@ -23,3 +23,15 @@ spec:
         enabled: true
     gateway:
       enabled: false
+    ports:
+      web:
+        transport:
+          respondingTimeouts:
+            readTimeout: 600s
+            writeTimeout: 600s
+            idleTimeout: 180s
+    serversTransport:
+      forwardingTimeouts:
+        dialTimeout: 30s
+        responseHeaderTimeout: 600s
+        idleConnTimeout: 90s
