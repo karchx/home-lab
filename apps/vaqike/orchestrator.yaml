@@ -22,7 +22,7 @@ spec:
         runAsUser: 10001
         runAsGroup: 10001
       containers:
-      - image: 192.168.0.9:32000/orchestrator:v0.1.0
+      - image: 192.168.0.9:32000/orchestrator:v0.1.1
         name: orchestrator
         ports:
         - containerPort: 8080
