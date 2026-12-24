@@ -22,7 +22,7 @@ spec:
         runAsUser: 10001
         runAsGroup: 10001
       containers:
-      - image: 192.168.0.9:32000/orchestrator:v0.1.1
+      - image: 192.168.0.9:32000/orchestrator:v0.1.2
         name: orchestrator
         ports:
         - containerPort: 8080
@@ -35,6 +35,8 @@ spec:
         - name: CATALOG_GRPC_ADDR
           value: "catalog-playback-service.vaqike.svc.cluster.local:50051"
         envFrom:
+        - configMapRef:
+            name: catalog-config
         - secretRef:
             name: catalog-secrets
         livenessProbe:
