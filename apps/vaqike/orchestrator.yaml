@@ -32,8 +32,6 @@ spec:
           value: "192.168.0.9:32000/transcode:v0.1.2"
         - name: STORAGE_URL
           value: "http://minio.minio:9000"
-        - name: CATALOG_GRPC_ADDR
-          value: "catalog-playback-service.vaqike.svc.cluster.local:50051"
         envFrom:
         - configMapRef:
             name: catalog-config

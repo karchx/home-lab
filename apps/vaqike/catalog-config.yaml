@@ -3,6 +3,7 @@ data:
   APP_ENV: prod
   MINIO_BUCKET: media
   MINIO_ENDPOINT: minio.minio.svc.cluster.local:9000
+  CATALOG_GRPC_ADDR: catalog-playback-service.vaqike.svc.cluster.local:50051
 kind: ConfigMap
 metadata:
   name: catalog-config
