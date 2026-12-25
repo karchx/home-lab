@@ -16,7 +16,7 @@ spec:
         app: vaqikeui
     spec:
       containers:
-      - image: 192.168.0.9:32000/ui_live:v0.1.1
+      - image: 192.168.0.9:32000/ui_live:v0.1.2
         imagePullPolicy: IfNotPresent
         name: ui-live
         ports:
