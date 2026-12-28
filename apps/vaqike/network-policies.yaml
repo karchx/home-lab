@@ -14,6 +14,9 @@ spec:
     - podSelector:
         matchLabels:
           app: orchestrator
+    - podSelector:
+        matchLabels:
+          app: vaqikeui
     ports:
     - protocol: TCP
       port: 50051
