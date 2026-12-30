@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: telemery-vaqike-to-databricks
+  namespace: vaqikede
+spec:
+  schedule: '*/15 * * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    metadata:
+      name: telemery-vaqike-to-databricks
+    spec:
+      template:
+        metadata: {}
+        spec:
+          serviceAccount: etl-de-sa
+          restartPolicy: Never
+          volumes:
+          - name: shared-creds
+            emptyDir: {}
+          - name: watermark-state
+            emptyDir: {}
+          initContainers:
+          - name: fetch-minio-creds
+            image: alpine/kubectl:latest
+            command:
+            - /bin/sh
+            - -c
+            - |
+              kubectl get secrets -n minio minio-creds -o jsonpath='{.data.ACCESS_KEY}' | base64 -d > /creds/access_key
+              kubectl get secrets -n minio minio-creds -o jsonpath='{.data.SECRET_KEY}' | base64 -d > /creds/secret_key
+              kubectl get configmaps -n vaqikede watermark-state -o jsonpath='{.data}' > /watermark/state.json
+            volumeMounts:
+            - name: shared-creds
+              mountPath: /creds
+            - name: watermark-state
+              mountPath: /watermark
+          containers:
+          - name: telemery-vaqike-to-databricks
+            image: 192.168.0.9:32000/vaqike-sync-data:latest
+            args: ["/app/scripts/sync_minio_to_volume.py"]
+            envFrom:
+            - secretRef:
+                name: databricks-creds
+            volumeMounts:
+            - name: shared-creds
+              mountPath: /creds
+            - name: watermark-state
+              mountPath: /watermark
+
+status: {}
