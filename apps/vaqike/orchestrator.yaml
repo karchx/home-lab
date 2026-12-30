@@ -29,7 +29,7 @@ spec:
           name: http
         env:
         - name: IMAGE_TRANSCODER
-          value: "192.168.0.9:32000/transcode:v0.1.4"
+          value: "192.168.0.9:32000/transcode:v0.1.5"
         - name: STORAGE_URL
           value: "http://minio.minio:9000"
         envFrom:
